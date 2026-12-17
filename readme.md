@@ -1207,7 +1207,7 @@ A function where there is a structural property that is the same in the input as
 For example, in a [Monoid](#monoid) homomorphism both the input and the output are monoids even if their types are different.
 
 ```js
-// toList :: [number] -> string
+// toList :: [Number] -> String
 const toList = (a) => a.join(', ')
 ```
 
@@ -1662,10 +1662,10 @@ Use `chain` to sequence functions that return `Option`s:
 // getItem :: Cart -> Option CartItem
 const getItem = (cart) => maybeProp('item', cart)
 
-// getPrice :: Item -> Option Number
+// getPrice :: CartItem -> Option Number
 const getPrice = (item) => maybeProp('price', item)
 
-// getNestedPrice :: cart -> Option a
+// getNestedPrice :: Cart -> Option Number
 const getNestedPrice = (cart) => getItem(cart).chain(getPrice)
 
 getNestedPrice({}) // None()
@@ -1747,7 +1747,7 @@ first([[42]])[0] // 42
 first([])[0] // Uncaught TypeError: Cannot read property '0' of undefined
 
 // example 3: repeat function N times
-// times :: Number -> (Number -> Number) -> Number
+// times :: Number -> (Number -> a) -> Number
 const times = n => fn => n && (fn(n), times(n - 1)(fn))
 times(3)(console.log)
 // 3
@@ -1785,7 +1785,7 @@ first([]).map(a => console.log(a[0])) // won't execute, so we won't have error h
 
 // example 3: repeat function N times
 // we should make function always terminate by changing conditions:
-// times :: Number -> (Number -> Number) -> Number
+// times :: Number -> (Number -> a) -> Number
 const times = n => fn => n > 0 && (fn(n), times(n - 1)(fn))
 times(3)(console.log)
 // 3
